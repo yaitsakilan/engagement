@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D &amp; G Logo</title>
+<meta name="theme-color" content="#070a1f">
+<link rel="icon" href="dg-couture-dp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#070a1f;--navy:#10143a;--gold:#d9b45a;--gold-l:#f3dc9a;--cream:#f6eedd;--text:#f5ead7;--muted:#b9b3cc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;color:var(--text);
+  background:radial-gradient(120% 60% at 50% 0%,#1b1f55 0%,#0b0e2c 55%,var(--night) 100%) fixed}
+header{max-width:1180px;margin:0 auto;padding:48px 20px 26px;text-align:center}
+h1{margin:0;font-family:'Cinzel',serif;font-weight:500;font-size:clamp(22px,5vw,34px);letter-spacing:.24em;color:var(--gold-l)}
+header p{margin:10px auto 0;max-width:46ch;font-style:italic;color:var(--muted)}
+main{max-width:760px;margin:0 auto;padding:10px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:26px}
+.card{border:1px solid rgba(217,180,90,.4);border-radius:6px;background:rgba(10,13,40,.7);overflow:hidden}
+.panels{display:grid;grid-template-columns:1.35fr 1fr;gap:0}
+.panel{display:grid;place-items:center;padding:18px}
+.panel img{display:block;width:100%;height:auto;max-width:340px}
+.dark{background:radial-gradient(circle at 50% 40%,#1b2058,#0b0e2c 70%)}
+.light{background:var(--cream);flex-direction:column}
+.side{display:grid;grid-template-rows:1fr auto}
+.dp{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#0a0c22;font-size:14px;color:var(--muted)}
+.dp img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px rgba(217,180,90,.5)}
+.info{padding:18px 20px 20px;border-top:1px solid rgba(217,180,90,.25)}
+.info h2{margin:0;font-family:'Cinzel',serif;font-weight:600;font-size:17px;letter-spacing:.16em;color:var(--gold-l)}
+.info h2 span{font-weight:500;color:var(--gold);margin-right:8px}
+.info p{margin:6px 0 14px;color:var(--muted);line-height:1.45}
+.dl{display:flex;flex-wrap:wrap;gap:8px}
+.dl a{padding:8px 13px 7px;border-radius:999px;font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-decoration:none;color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(217,180,90,.6);transition:background .2s}
+.dl a:hover{background:rgba(217,180,90,.14)}
+.dl a.main{color:#1a1430;background:linear-gradient(180deg,#fff0bf,#e9c46a 50%,#b98a35);box-shadow:none}
+footer{padding:0 20px 40px;text-align:center;font-size:15px;color:var(--muted)}
+@media (max-width:560px){.panels{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.light{padding:12px}.panel img{max-width:300px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>D &amp; G · Couture</h1>
+  <p>The engagement logo of Dinesh &amp; Gomathi, in bright gold for dark backgrounds and deep gold for cream or white.</p>
+</header>
+<main id="list"></main>
+<footer>SVG files stay sharp at any size (print, banners, stickers). PNG files are 1200 × 1200 with a transparent background; DP files are 1080 × 1080.</footer>
+<script>
+const LOGOS = [
+  ['couture', 'Couture', 'Bold, high-fashion D & G inside a fine double frame with star corners, like a luxury label. Also used in the Starlit Lanterns invitation: on the wax seal, in the star heart and as the closing logo card.']
+];
+document.getElementById('list').innerHTML = LOGOS.map(([f, name, desc], i) => `
+  <article class="card">
+    <div class="panels">
+      <div class="panel dark"><img src="dg-${f}-on-dark.svg" alt="${name} logo in gold on dark blue"></div>
+      <div class="side">
+        <div class="panel light"><img src="dg-${f}-on-light.svg" alt="${name} logo in deep gold on cream"></div>
+        <div class="dp"><img src="dg-${f}-dp.png" alt="">As a profile picture</div>
+      </div>
+    </div>
+    <div class="info">
+      <h2>${name}</h2>
+      <p>${desc}</p>
+      <div class="dl">
+        <a class="main" href="dg-${f}-dp.png" download>WhatsApp DP</a>
+        <a href="dg-${f}-on-dark.png" download>PNG · gold</a>
+        <a href="dg-${f}-on-light.png" download>PNG · deep gold</a>
+        <a href="dg-${f}-on-dark.svg" download>SVG · gold</a>
+        <a href="dg-${f}-on-light.svg" download>SVG · deep gold</a>
+      </div>
+    </div>
+  </article>`).join('');
+</script>
+</body>
+</html>
