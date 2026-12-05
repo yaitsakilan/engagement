@@ -14,7 +14,8 @@ const CONFIG = {
   venueArea: 'Porur Tollgate',
   address: '1/95 Kandasamy Nagar, 3rd St, Mettukuppam, Vanagaram, Tamil Nadu 600116',
   mapLink: 'https://share.google/QE0iyx9EOcAIR8fhI',   // "Get Directions"
-  phone: '90809 57469',            // call button (+91 added automatically)
+  phone: '97874 77990',            // call buttons (+91 added automatically)
+  phone2: '76958 16659',
   music: ''                        // e.g. 'audio/nadaswaram.mp3' — starts when the envelope is opened
 };
 /* ====================================================================== */
@@ -59,8 +60,8 @@ const CONFIG = {
   /* ---------- directions, call, calendar ---------- */
   const dirEl = $('#dir');
   if (dirEl) dirEl.href = C.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.venue + ', ' + C.address)}`;
-  const callEl = $('#call'), digits = String(C.phone || '').replace(/\D/g, '');
-  if (callEl) { if (digits) callEl.href = 'tel:+' + (digits.length === 10 ? '91' + digits : digits); else callEl.remove(); }
+  $$('a.call').forEach(a => { const digits = String(C[a.dataset.p] || '').replace(/\D/g, '');
+    if (digits) a.href = 'tel:+' + (digits.length === 10 ? '91' + digits : digits); else a.remove(); });
   const utc = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const evTitle = `${C.bride} & ${C.groom} — Engagement`;
   const where = `${C.venue}, ${C.venueArea} — ${C.address}`;

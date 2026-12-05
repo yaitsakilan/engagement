@@ -550,7 +550,8 @@ svg.twk{position:absolute;z-index:3;width:var(--gs);height:var(--gs);margin:calc
         <p class="ad" data-c="address">1/95 Kandasamy Nagar, 3rd St, Mettukuppam, Vanagaram, Tamil Nadu 600116</p>
         <div class="actions">
           <a class="pill" id="dir" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-nav"/></svg>Get Directions</a>
-          <a class="pill alt" id="call" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"/></svg><span data-c="phone">90809 57469</span></a>
+          <a class="pill alt call" href="#" data-p="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"/></svg><span data-c="phone">97874 77990</span></a>
+          <a class="pill alt call" href="#" data-p="phone2"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-phone"/></svg><span data-c="phone2">76958 16659</span></a>
         </div>
       </div>
       <p class="cal reveal" style="--d:300ms">Add to calendar: <a id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a> · <button id="ics" type="button">Apple / Outlook</button></p>
@@ -1389,7 +1390,8 @@ const CONFIG = {
   venueArea: 'Porur Tollgate',
   address: '1/95 Kandasamy Nagar, 3rd St, Mettukuppam, Vanagaram, Tamil Nadu 600116',
   mapLink: 'https://share.google/QE0iyx9EOcAIR8fhI',   // "Get Directions"
-  phone: '90809 57469',            // call button (+91 added automatically)
+  phone: '97874 77990',            // call buttons (+91 added automatically)
+  phone2: '76958 16659',
   music: ''                        // e.g. 'audio/nadaswaram.mp3' — starts when the envelope is opened
 };
 /* ====================================================================== */
@@ -1434,8 +1436,8 @@ const CONFIG = {
   /* ---------- directions, call, calendar ---------- */
   const dirEl = $('#dir');
   if (dirEl) dirEl.href = C.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.venue + ', ' + C.address)}`;
-  const callEl = $('#call'), digits = String(C.phone || '').replace(/\D/g, '');
-  if (callEl) { if (digits) callEl.href = 'tel:+' + (digits.length === 10 ? '91' + digits : digits); else callEl.remove(); }
+  $$('a.call').forEach(a => { const digits = String(C[a.dataset.p] || '').replace(/\D/g, '');
+    if (digits) a.href = 'tel:+' + (digits.length === 10 ? '91' + digits : digits); else a.remove(); });
   const utc = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const evTitle = `${C.bride} & ${C.groom} — Engagement`;
   const where = `${C.venue}, ${C.venueArea} — ${C.address}`;
